@@ -1,0 +1,43 @@
+BİLGİ İŞLEM ENVANTERİ
+=====================
+Hazırlayan: Arda Duba
+
+KURULUM (Windows Server 2012 / IIS)
+-----------------------------------
+1. Bu klasörün tamamını sunucuya kopyalayın:  C:\inetpub\Envanter\
+
+2. IIS'te ASP.NET 4.5 açık olmalı. Kapalıysa yönetici PowerShell'de:
+      dism /online /enable-feature /featurename:IIS-ASPNET45 /all
+
+3. IIS Yöneticisi > Siteler > sağ tık > Web Sitesi Ekle
+      Site adı      : Envanter
+      Fiziksel yol  : C:\inetpub\Envanter
+      Port          : 80  (doluysa 8080)
+   Uygulama havuzu: .NET CLR v4.0 + Integrated
+
+4. App_Data klasörüne yazma izni verin (ÖNEMLİ):
+      icacls "C:\inetpub\Envanter\App_Data" /grant "IIS AppPool\Envanter":(OI)(CI)M
+
+5. Güvenlik anahtarını yenileyin:
+      IIS Yöneticisi > site > Makine Anahtarı > Anahtarları Oluştur > Uygula
+
+6. Tarayıcıdan açın:  http://localhost/   (ağdan: http://SUNUCU-ADI/)
+
+
+İLK GİRİŞ
+---------
+      Kullanıcı adı : admin
+      Parola        : Kapibara.2026!Env
+
+İlk girişte parola değiştirmeniz istenir. Yeni kullanıcıları üst menüdeki
+"Kullanıcılar" sayfasından açarsınız.
+
+
+YEDEK
+-----
+Yedeklenecek dosyalar:
+      App_Data\envanter.xml      (cihaz kayıtları)
+      App_Data\kullanicilar.xml  (kullanıcı hesapları - ilk açılışta oluşur)
+
+
+Ayrıntılı anlatım: KURULUM.md

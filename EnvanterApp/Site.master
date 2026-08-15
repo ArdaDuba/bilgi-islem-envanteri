@@ -1,0 +1,44 @@
+<%@ Master Language="C#" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bilgi İşlem Envanteri</title>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/css/site.css") %>" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <div class="hazirlayan">Hazırlayan: Arda Duba</div>
+
+    <form id="anaForm" runat="server">
+    <header class="ust">
+        <div class="ic">
+            <a class="logo" href="<%= ResolveUrl("~/Default.aspx") %>">Bilgi İşlem Envanteri</a>
+            <nav>
+                <asp:Literal ID="litYazilimMenu" runat="server" />
+                <a href="<%= ResolveUrl("~/Default.aspx?tur=Bilgisayar") %>">Bilgisayarlar</a>
+                <a href="<%= ResolveUrl("~/Default.aspx?tur=Yazici") %>">Yazıcılar</a>
+                <a href="<%= ResolveUrl("~/Default.aspx?tur=Monitor") %>">Monitörler</a>
+                <a href="<%= ResolveUrl("~/Ozet.aspx?tur=Yazici") %>">Sayım</a>
+                <a href="<%= ResolveUrl("~/Islemler.aspx") %>">İşlemler</a>
+                <a href="<%= ResolveUrl("~/Hakkinda.aspx") %>">Hakkında</a>
+                <a class="dugme" href="<%= ResolveUrl("~/Duzenle.aspx") %>">+ Yeni Cihaz</a>
+                <span class="oturum">
+                    <asp:Literal ID="litKullanici" runat="server" />
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="govde">
+        <asp:ContentPlaceHolder ID="icerik" runat="server" />
+    </main>
+
+    <footer class="alt">
+        <span><%= Depo.AltBilgi() %></span>
+        <span><%= DateTime.Now.ToString("dd.MM.yyyy HH:mm") %></span>
+    </footer>
+    </form>
+</body>
+</html>

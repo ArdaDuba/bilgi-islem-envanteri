@@ -1,0 +1,26 @@
+# ==========================================================
+#  Canlı / gerçek veri — ASLA repoya girmez
+# ==========================================================
+EnvanterApp/App_Data/*.xml
+EnvanterApp/App_Data/*.bak
+EnvanterApp/App_Data/*.tmp
+
+# Gerçek envanter kaynak dosyaları (kurumsal veri)
+*.ods
+*.zip
+
+# ==========================================================
+#  Derleme / geçici çıktılar
+# ==========================================================
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+
+# ==========================================================
+#  İşletim sistemi / editör
+# ==========================================================
+.DS_Store
+Thumbs.db
+*.swp
